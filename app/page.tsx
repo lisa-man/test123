@@ -1,12 +1,26 @@
 import Link from "next/link";
 
 import { BookingForm } from "@/src/components/booking-form";
+import {
+  CouponPromo,
+  ExperienceExamples,
+  ScenarioRecommendations,
+  ServiceComparison,
+  TrustPromises
+} from "@/src/components/conversion-sections";
 import { canReadDatabaseTables, getServicesWithFallback } from "@/src/lib/data";
 import { defaultServices } from "@/src/lib/default-data";
-import { formatCurrency } from "@/src/lib/format";
 
 export default async function HomePage() {
   const services = (await canReadDatabaseTables()) ? await getServicesWithFallback() : defaultServices;
+  const serviceCards = services.map((service) => ({
+    slug: service.slug,
+    name: service.name,
+    description: service.description,
+    highlight: service.highlight,
+    basePrice: service.basePrice,
+    durationMinutes: service.durationMinutes
+  }));
 
   return (
     <main className="site-shell">
@@ -38,66 +52,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section-block">
-        <div className="section-heading">
-          <span>服务目录</span>
-          <h2>四类默认洗护套餐，覆盖日常清洁到精细护理</h2>
-        </div>
-        <div className="feature-grid">
-          {services.map((service) => (
-            <article className="feature-card" key={service.slug}>
-              <div className="feature-topline">
-                <span>{service.highlight}</span>
-                <strong>{formatCurrency(service.basePrice)} 起</strong>
-              </div>
-              <h3>{service.name}</h3>
-              <p>{service.description}</p>
-              <small>预计时长：{service.durationMinutes} 分钟</small>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-block warm-panel">
-        <div className="section-heading">
-          <span>为什么选择我们</span>
-          <h2>温暖、专业、可追踪的洗护体验</h2>
-        </div>
-        <div className="advantage-grid">
-          <article>
-            <h3>卫生透明</h3>
-            <p>重点展示服务流程与环境标准，帮助首次下单用户快速建立信任。</p>
-          </article>
-          <article>
-            <h3>移动端优先</h3>
-            <p>预约流程压缩成线性步骤，减少无关输入，让用户三分钟内完成预约。</p>
-          </article>
-          <article>
-            <h3>真实订单闭环</h3>
-            <p>每一笔预约都真实入库，可查询、可确认，不依赖纯前端假数据。</p>
-          </article>
-          <article>
-            <h3>二维码支付说明</h3>
-            <p>第一版先支持微信 / 支付宝扫码支付说明，兼顾真实业务与上线效率。</p>
-          </article>
-        </div>
-      </section>
+      <ServiceComparison services={serviceCards} />
+      <ScenarioRecommendations />
+      <ExperienceExamples />
+      <TrustPromises />
+      <CouponPromo />
 
       <section className="section-block" id="booking">
         <div className="section-heading">
           <span>预约下单</span>
           <h2>填写宠物信息，立即生成可追踪订单</h2>
         </div>
-        <BookingForm
-          services={services.map((service) => ({
-            slug: service.slug,
-            name: service.name,
-            description: service.description,
-            highlight: service.highlight,
-            basePrice: service.basePrice,
-            durationMinutes: service.durationMinutes
-          }))}
-        />
+        <BookingForm services={serviceCards} />
       </section>
 
       <footer className="site-footer">

@@ -1,5 +1,37 @@
 import { expect, test } from "@playwright/test";
 
+test("首页展示下单前决策与信任内容", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.getByTestId("service-comparison-section")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "服务套餐怎么选？" })).toBeVisible();
+  await expect(page.getByText("新客首选")).toBeVisible();
+
+  await expect(page.getByTestId("scenario-recommendations-section")).toBeVisible();
+  await expect(page.getByText("最近掉毛明显")).toBeVisible();
+  await expect(page.getByText("推荐：深度清洁")).toBeVisible();
+
+  await expect(page.getByTestId("experience-examples-section")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "服务体验示例" })).toBeVisible();
+
+  await expect(page.getByTestId("trust-promises-section")).toBeVisible();
+  await expect(page.getByText("价格下单前确认")).toBeVisible();
+
+  await expect(page.getByTestId("coupon-promo-section")).toBeVisible();
+  await expect(page.getByTestId("coupon-promo-section").getByText("NEW20")).toBeVisible();
+
+  await page.getByTestId("service-comparison-basic-clean-cta").click();
+  await expect(page).toHaveURL(/#booking$/);
+  await expect(page.locator("#booking")).toBeInViewport();
+});
+
+test("预约表单展示可用优惠提示", async ({ page }) => {
+  await page.goto("/#booking");
+
+  await expect(page.getByTestId("booking-coupon-hint")).toContainText("NEW20");
+  await expect(page.getByTestId("booking-coupon-hint")).toContainText("BATH50");
+});
+
 test("预约下单后进入支付说明主流程", async ({ page }) => {
   await page.goto("/");
 

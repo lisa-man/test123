@@ -31,6 +31,10 @@ const petSizes: PetSize[] = ["SMALL", "MEDIUM", "LARGE"];
 const serviceModes: ServiceMode[] = ["STORE", "HOME"];
 const paymentMethods: PaymentMethod[] = ["WECHAT_QR", "ALIPAY_QR"];
 const appointmentSlots = ["09:00-11:00", "13:00-15:00", "16:00-18:00", "19:00-21:00"];
+const activeCouponCodes = defaultCoupons
+  .filter((coupon) => coupon.active)
+  .map((coupon) => coupon.code)
+  .join(" / ");
 
 const initialForm = {
   serviceSlug: "basic-clean",
@@ -260,6 +264,11 @@ export function BookingForm({ services }: Props) {
               onChange={(event) => updateField("couponCode", event.target.value.toUpperCase())}
             />
           </label>
+          {activeCouponCodes ? (
+            <small className="field-hint" data-testid="booking-coupon-hint">
+              可用优惠：{activeCouponCodes}，提交前自动抵扣。
+            </small>
+          ) : null}
           <div className="pill-group">
             {paymentMethods.map((item) => (
               <button
