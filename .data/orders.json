@@ -1,0 +1,32 @@
+[
+  {
+    "id": "local-PC202605071448521891",
+    "status": "AWAITING_MANUAL_CONFIRMATION",
+    "customerPaymentClaimedAt": "2026-05-07T06:48:55.027Z",
+    "createdAt": "2026-05-07T06:48:52.911Z",
+    "updatedAt": "2026-05-07T06:48:55.027Z",
+    "orderNo": "PC202605071448521891",
+    "serviceSlug": "basic-clean",
+    "serviceName": "基础洗护",
+    "serviceDescription": "适合日常清洁护理，包含洗浴、吹干、基础梳毛和耳部清洁。",
+    "serviceId": null,
+    "petType": "DOG",
+    "petName": "奶糖",
+    "breed": "柯基",
+    "petAgeGroup": "成犬",
+    "petSize": "SMALL",
+    "serviceMode": "HOME",
+    "appointmentDateTime": "2026-05-20T05:00:00.000Z",
+    "addressLine": "上海市浦东新区汪喵路 88 号",
+    "contactName": "张三",
+    "contactPhone": "13800138000",
+    "notes": "怕吹风，动作轻一点",
+    "couponCode": "NEW20",
+    "serviceBasePrice": 88,
+    "sizeSurcharge": 0,
+    "modeSurcharge": 40,
+    "discountAmount": 20,
+    "totalAmount": 108,
+    "paymentMethod": "ALIPAY_QR"
+  }
+]

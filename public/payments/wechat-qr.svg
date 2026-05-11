@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="wechatTitle">
+  <title id="wechatTitle">微信支付二维码占位图</title>
+  <rect width="240" height="240" rx="28" fill="#ffffff"/>
+  <rect x="18" y="18" width="204" height="204" rx="22" fill="#eaf7eb" stroke="#2d7c4d" stroke-width="6"/>
+  <path d="M62 62h42v42H62zM74 74h18v18H74zM136 62h42v42h-42zM148 74h18v18h-18zM62 136h42v42H62zM74 148h18v18H74z" fill="#2d7c4d"/>
+  <path d="M132 132h14v14h-14zM158 132h20v14h-20zM132 158h14v20h-14zM152 152h14v14h-14zM172 158h14v20h-14zM158 184h28v14h-28z" fill="#2d7c4d"/>
+  <text x="120" y="214" font-size="16" text-anchor="middle" fill="#205338" font-family="Arial, sans-serif">微信扫码支付</text>
+</svg>

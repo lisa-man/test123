@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="alipayTitle">
+  <title id="alipayTitle">支付宝二维码占位图</title>
+  <rect width="240" height="240" rx="28" fill="#ffffff"/>
+  <rect x="18" y="18" width="204" height="204" rx="22" fill="#edf8ff" stroke="#0d72c8" stroke-width="6"/>
+  <path d="M62 62h42v42H62zM74 74h18v18H74zM136 62h42v42h-42zM148 74h18v18h-18zM62 136h42v42H62zM74 148h18v18H74z" fill="#0d72c8"/>
+  <path d="M132 132h18v14h-18zM158 132h18v14h-18zM132 152h14v14h-14zM152 152h14v34h-14zM172 152h14v14h-14zM132 184h54v14h-54z" fill="#0d72c8"/>
+  <text x="120" y="214" font-size="16" text-anchor="middle" fill="#0b5b9d" font-family="Arial, sans-serif">支付宝扫码支付</text>
+</svg>
